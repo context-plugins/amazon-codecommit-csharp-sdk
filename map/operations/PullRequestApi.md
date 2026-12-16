@@ -12,6 +12,7 @@ Accessor: `client.PullRequestApi` · Source: `src/AmazonCodecommit/Api/PullReque
 - **Signature**: `CreatePullRequest(CreatePullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreatePullRequestError>> CreatePullRequestAsResult(CreatePullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePullRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.PullRequestApi` · Source: `src/AmazonCodecommit/Api/PullReque
 - **Signature**: `GetPullRequest(GetPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPullRequestError>> GetPullRequestAsResult(GetPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPullRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.PullRequestApi` · Source: `src/AmazonCodecommit/Api/PullReque
 - **Signature**: `ListPullRequests(ListPullRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListPullRequestsError>> ListPullRequestsAsResult(ListPullRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPullRequestsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

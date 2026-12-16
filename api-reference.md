@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,30 @@ catch (ApiException<AssociateApprovalRuleTemplateWithRepositoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.AssociateApprovalRuleTemplateWithRepositoryAsResult(
+    new AssociateApprovalRuleTemplateWithRepositoryRequest
+    {
+        XAmzTarget = XAmzTarget.CodeCommit20150413AssociateApprovalRuleTemplateWithRepository,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +94,8 @@ catch (ApiException<AssociateApprovalRuleTemplateWithRepositoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[AssociateApprovalRuleTemplateWithRepositoryError](src/AmazonCodecommit/Errors/AssociateApprovalRuleTemplateWithRepositoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AssociateApprovalRuleTemplateWithRepositoryError&gt;&gt; AssociateApprovalRuleTemplateWithRepositoryAsResult(AssociateApprovalRuleTemplateWithRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -121,6 +147,30 @@ catch (ApiException<BatchAssociateApprovalRuleTemplateWithRepositoriesApiError> 
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.BatchAssociateApprovalRuleTemplateWithRepositoriesAsResult(
+    new BatchAssociateApprovalRuleTemplateWithRepositoriesRequest
+    {
+        XAmzTarget = XAmzTargetBatchAssociateApprovalRuleTemplateWithRepositories.CodeCommit20150413BatchAssociateApprovalRuleTemplateWithRepositories,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -139,6 +189,8 @@ catch (ApiException<BatchAssociateApprovalRuleTemplateWithRepositoriesApiError> 
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateApprovalRuleTemplateWithRepositoriesApiError](src/AmazonCodecommit/Errors/BatchAssociateApprovalRuleTemplateWithRepositoriesApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchAssociateApprovalRuleTemplateWithRepositoriesApiError&gt;&gt; BatchAssociateApprovalRuleTemplateWithRepositoriesAsResult(BatchAssociateApprovalRuleTemplateWithRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -190,6 +242,30 @@ catch (ApiException<BatchDisassociateApprovalRuleTemplateFromRepositoriesApiErro
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.BatchDisassociateApprovalRuleTemplateFromRepositoriesAsResult(
+    new BatchDisassociateApprovalRuleTemplateFromRepositoriesRequest
+    {
+        XAmzTarget = XAmzTargetBatchDisassociateApprovalRuleTemplateFromRepositories.CodeCommit20150413BatchDisassociateApprovalRuleTemplateFromRepositories,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -208,6 +284,8 @@ catch (ApiException<BatchDisassociateApprovalRuleTemplateFromRepositoriesApiErro
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateApprovalRuleTemplateFromRepositoriesApiError](src/AmazonCodecommit/Errors/BatchDisassociateApprovalRuleTemplateFromRepositoriesApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchDisassociateApprovalRuleTemplateFromRepositoriesApiError&gt;&gt; BatchDisassociateApprovalRuleTemplateFromRepositoriesAsResult(BatchDisassociateApprovalRuleTemplateFromRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -258,6 +336,30 @@ catch (ApiException<CreateApprovalRuleTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.CreateApprovalRuleTemplateAsResult(
+    new CreateApprovalRuleTemplateRequest
+    {
+        XAmzTarget = XAmzTargetCreateApprovalRuleTemplate.CodeCommit20150413CreateApprovalRuleTemplate,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -276,6 +378,8 @@ catch (ApiException<CreateApprovalRuleTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreateApprovalRuleTemplateError](src/AmazonCodecommit/Errors/CreateApprovalRuleTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateApprovalRuleTemplateError&gt;&gt; CreateApprovalRuleTemplateAsResult(CreateApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -326,6 +430,30 @@ catch (ApiException<DeleteApprovalRuleTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.DeleteApprovalRuleTemplateAsResult(
+    new DeleteApprovalRuleTemplateRequest
+    {
+        XAmzTarget = XAmzTargetDeleteApprovalRuleTemplate.CodeCommit20150413DeleteApprovalRuleTemplate,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -344,6 +472,8 @@ catch (ApiException<DeleteApprovalRuleTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DeleteApprovalRuleTemplateError](src/AmazonCodecommit/Errors/DeleteApprovalRuleTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteApprovalRuleTemplateError&gt;&gt; DeleteApprovalRuleTemplateAsResult(DeleteApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +525,30 @@ catch (ApiException<DisassociateApprovalRuleTemplateFromRepositoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.DisassociateApprovalRuleTemplateFromRepositoryAsResult(
+    new DisassociateApprovalRuleTemplateFromRepositoryRequest
+    {
+        XAmzTarget = XAmzTargetDisassociateApprovalRuleTemplateFromRepository.CodeCommit20150413DisassociateApprovalRuleTemplateFromRepository,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +567,8 @@ catch (ApiException<DisassociateApprovalRuleTemplateFromRepositoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DisassociateApprovalRuleTemplateFromRepositoryError](src/AmazonCodecommit/Errors/DisassociateApprovalRuleTemplateFromRepositoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DisassociateApprovalRuleTemplateFromRepositoryError&gt;&gt; DisassociateApprovalRuleTemplateFromRepositoryAsResult(DisassociateApprovalRuleTemplateFromRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -463,6 +619,29 @@ catch (ApiException<GetApprovalRuleTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.GetApprovalRuleTemplateAsResult(new GetApprovalRuleTemplateRequest
+{
+    XAmzTarget = XAmzTargetGetApprovalRuleTemplate.CodeCommit20150413GetApprovalRuleTemplate,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -481,6 +660,8 @@ catch (ApiException<GetApprovalRuleTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetApprovalRuleTemplateError](src/AmazonCodecommit/Errors/GetApprovalRuleTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetApprovalRuleTemplateError&gt;&gt; GetApprovalRuleTemplateAsResult(GetApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,6 +712,29 @@ catch (ApiException<ListApprovalRuleTemplatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ApprovalRuleTemplateApi.ListApprovalRuleTemplatesAsResult(new ListApprovalRuleTemplatesRequest
+{
+    XAmzTarget = XAmzTargetListApprovalRuleTemplates.CodeCommit20150413ListApprovalRuleTemplates,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -549,6 +753,8 @@ catch (ApiException<ListApprovalRuleTemplatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListApprovalRuleTemplatesError](src/AmazonCodecommit/Errors/ListApprovalRuleTemplatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListApprovalRuleTemplatesError&gt;&gt; ListApprovalRuleTemplatesAsResult(ListApprovalRuleTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -603,6 +809,29 @@ catch (ApiException<CreateBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branch.CreateBranchAsResult(new CreateBranchRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitBranchApi.CodeCommit20150413CreateBranch,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -621,6 +850,8 @@ catch (ApiException<CreateBranchError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreateBranchError](src/AmazonCodecommit/Errors/CreateBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateBranchError&gt;&gt; CreateBranchAsResult(CreateBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -671,6 +902,29 @@ catch (ApiException<DeleteBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branch.DeleteBranchAsResult(new DeleteBranchRequest
+{
+    XAmzTarget = XAmzTargetDeleteBranch.CodeCommit20150413DeleteBranch,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -689,6 +943,8 @@ catch (ApiException<DeleteBranchError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DeleteBranchError](src/AmazonCodecommit/Errors/DeleteBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteBranchError&gt;&gt; DeleteBranchAsResult(DeleteBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -739,6 +995,29 @@ catch (ApiException<GetBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branch.GetBranchAsResult(new GetBranchRequest
+{
+    XAmzTarget = XAmzTargetGetBranch.CodeCommit20150413GetBranch,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -757,6 +1036,8 @@ catch (ApiException<GetBranchError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetBranchError](src/AmazonCodecommit/Errors/GetBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetBranchError&gt;&gt; GetBranchAsResult(GetBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -811,6 +1092,29 @@ catch (ApiException<GetCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommentApi.GetCommentAsResult(new GetCommentRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitCommentApi.CodeCommit20150413GetComment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -829,6 +1133,8 @@ catch (ApiException<GetCommentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetCommentError](src/AmazonCodecommit/Errors/GetCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCommentError&gt;&gt; GetCommentAsResult(GetCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -879,6 +1185,29 @@ catch (ApiException<GetCommentsForComparedCommitError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommentApi.GetCommentsForComparedCommitAsResult(new GetCommentsForComparedCommitRequest
+{
+    XAmzTarget = XAmzTargetGetCommentsForComparedCommit.CodeCommit20150413GetCommentsForComparedCommit,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -897,6 +1226,8 @@ catch (ApiException<GetCommentsForComparedCommitError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetCommentsForComparedCommitError](src/AmazonCodecommit/Errors/GetCommentsForComparedCommitError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCommentsForComparedCommitError&gt;&gt; GetCommentsForComparedCommitAsResult(GetCommentsForComparedCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -947,6 +1278,29 @@ catch (ApiException<GetCommentsForPullRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommentApi.GetCommentsForPullRequestAsResult(new GetCommentsForPullRequest
+{
+    XAmzTarget = XAmzTargetGetCommentsForPullRequest.CodeCommit20150413GetCommentsForPullRequest,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -965,6 +1319,8 @@ catch (ApiException<GetCommentsForPullRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetCommentsForPullRequestError](src/AmazonCodecommit/Errors/GetCommentsForPullRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCommentsForPullRequestError&gt;&gt; GetCommentsForPullRequestAsResult(GetCommentsForPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1015,6 +1371,29 @@ catch (ApiException<UpdateCommentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommentApi.UpdateCommentAsResult(new UpdateCommentRequest
+{
+    XAmzTarget = XAmzTargetUpdateComment.CodeCommit20150413UpdateComment,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1033,6 +1412,8 @@ catch (ApiException<UpdateCommentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateCommentError](src/AmazonCodecommit/Errors/UpdateCommentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateCommentError&gt;&gt; UpdateCommentAsResult(UpdateCommentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1087,6 +1468,29 @@ catch (ApiException<BatchGetCommitsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommitApi.BatchGetCommitsAsResult(new BatchGetCommitsRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitCommitApi.CodeCommit20150413BatchGetCommits,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1105,6 +1509,8 @@ catch (ApiException<BatchGetCommitsApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[BatchGetCommitsApiError](src/AmazonCodecommit/Errors/BatchGetCommitsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetCommitsApiError&gt;&gt; BatchGetCommitsAsResult(BatchGetCommitsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1155,6 +1561,29 @@ catch (ApiException<CreateCommitError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommitApi.CreateCommitAsResult(new CreateCommitRequest
+{
+    XAmzTarget = XAmzTargetCreateCommit.CodeCommit20150413CreateCommit,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1173,6 +1602,8 @@ catch (ApiException<CreateCommitError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreateCommitError](src/AmazonCodecommit/Errors/CreateCommitError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCommitError&gt;&gt; CreateCommitAsResult(CreateCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1223,6 +1654,29 @@ catch (ApiException<GetCommitError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CommitApi.GetCommitAsResult(new GetCommitRequest
+{
+    XAmzTarget = XAmzTargetGetCommit.CodeCommit20150413GetCommit,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1241,6 +1695,8 @@ catch (ApiException<GetCommitError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetCommitError](src/AmazonCodecommit/Errors/GetCommitError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCommitError&gt;&gt; GetCommitAsResult(GetCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1295,6 +1751,29 @@ catch (ApiException<DeleteFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FileApi.DeleteFileAsResult(new DeleteFileRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitFileApi.CodeCommit20150413DeleteFile,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1313,6 +1792,8 @@ catch (ApiException<DeleteFileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DeleteFileError](src/AmazonCodecommit/Errors/DeleteFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteFileError&gt;&gt; DeleteFileAsResult(DeleteFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1360,6 +1841,29 @@ catch (ApiException<GetFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FileApi.GetFileAsResult(new GetFileRequest
+{
+    XAmzTarget = XAmzTargetGetFile.CodeCommit20150413GetFile,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1378,6 +1882,8 @@ catch (ApiException<GetFileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetFileError](src/AmazonCodecommit/Errors/GetFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetFileError&gt;&gt; GetFileAsResult(GetFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1425,6 +1931,29 @@ catch (ApiException<PutFileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.FileApi.PutFileAsResult(new PutFileRequest
+{
+    XAmzTarget = XAmzTargetPutFile.CodeCommit20150413PutFile,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1443,6 +1972,8 @@ catch (ApiException<PutFileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[PutFileError](src/AmazonCodecommit/Errors/PutFileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutFileError&gt;&gt; PutFileAsResult(PutFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1497,6 +2028,29 @@ catch (ApiException<BatchDescribeMergeConflictsApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MergeConflict.BatchDescribeMergeConflictsAsResult(new BatchDescribeMergeConflictsRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitMergeConflictApi.CodeCommit20150413BatchDescribeMergeConflicts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1515,6 +2069,8 @@ catch (ApiException<BatchDescribeMergeConflictsApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[BatchDescribeMergeConflictsApiError](src/AmazonCodecommit/Errors/BatchDescribeMergeConflictsApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchDescribeMergeConflictsApiError&gt;&gt; BatchDescribeMergeConflictsAsResult(BatchDescribeMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1565,6 +2121,29 @@ catch (ApiException<DescribeMergeConflictsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MergeConflict.DescribeMergeConflictsAsResult(new DescribeMergeConflictsRequest
+{
+    XAmzTarget = XAmzTargetDescribeMergeConflicts.CodeCommit20150413DescribeMergeConflicts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1583,6 +2162,8 @@ catch (ApiException<DescribeMergeConflictsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DescribeMergeConflictsError](src/AmazonCodecommit/Errors/DescribeMergeConflictsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMergeConflictsError&gt;&gt; DescribeMergeConflictsAsResult(DescribeMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1633,6 +2214,29 @@ catch (ApiException<GetMergeConflictsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MergeConflict.GetMergeConflictsAsResult(new GetMergeConflictsRequest
+{
+    XAmzTarget = XAmzTargetGetMergeConflicts.CodeCommit20150413GetMergeConflicts,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1651,6 +2255,8 @@ catch (ApiException<GetMergeConflictsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetMergeConflictsError](src/AmazonCodecommit/Errors/GetMergeConflictsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMergeConflictsError&gt;&gt; GetMergeConflictsAsResult(GetMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1705,6 +2311,29 @@ catch (ApiException<CreatePullRequestApprovalRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreatePullRequestApprovalRuleAsResult(new CreatePullRequestApprovalRuleRequest
+{
+    XAmzTarget = XAmzTargetCreatePullRequestApprovalRule.CodeCommit20150413CreatePullRequestApprovalRule,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1723,6 +2352,8 @@ catch (ApiException<CreatePullRequestApprovalRuleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreatePullRequestApprovalRuleError](src/AmazonCodecommit/Errors/CreatePullRequestApprovalRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePullRequestApprovalRuleError&gt;&gt; CreatePullRequestApprovalRuleAsResult(CreatePullRequestApprovalRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1773,6 +2404,29 @@ catch (ApiException<CreateUnreferencedMergeCommitError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateUnreferencedMergeCommitAsResult(new CreateUnreferencedMergeCommitRequest
+{
+    XAmzTarget = XAmzTargetCreateUnreferencedMergeCommit.CodeCommit20150413CreateUnreferencedMergeCommit,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1791,6 +2445,8 @@ catch (ApiException<CreateUnreferencedMergeCommitError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreateUnreferencedMergeCommitError](src/AmazonCodecommit/Errors/CreateUnreferencedMergeCommitError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateUnreferencedMergeCommitError&gt;&gt; CreateUnreferencedMergeCommitAsResult(CreateUnreferencedMergeCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1841,6 +2497,29 @@ catch (ApiException<DeleteCommentContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeleteCommentContentAsResult(new DeleteCommentContentRequest
+{
+    XAmzTarget = XAmzTargetDeleteCommentContent.CodeCommit20150413DeleteCommentContent,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1859,6 +2538,8 @@ catch (ApiException<DeleteCommentContentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DeleteCommentContentError](src/AmazonCodecommit/Errors/DeleteCommentContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCommentContentError&gt;&gt; DeleteCommentContentAsResult(DeleteCommentContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1909,6 +2590,29 @@ catch (ApiException<DeletePullRequestApprovalRuleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DeletePullRequestApprovalRuleAsResult(new DeletePullRequestApprovalRuleRequest
+{
+    XAmzTarget = XAmzTargetDeletePullRequestApprovalRule.CodeCommit20150413DeletePullRequestApprovalRule,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1927,6 +2631,8 @@ catch (ApiException<DeletePullRequestApprovalRuleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DeletePullRequestApprovalRuleError](src/AmazonCodecommit/Errors/DeletePullRequestApprovalRuleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePullRequestApprovalRuleError&gt;&gt; DeletePullRequestApprovalRuleAsResult(DeletePullRequestApprovalRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1977,6 +2683,29 @@ catch (ApiException<DescribePullRequestEventsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribePullRequestEventsAsResult(new DescribePullRequestEventsRequest
+{
+    XAmzTarget = XAmzTargetDescribePullRequestEvents.CodeCommit20150413DescribePullRequestEvents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1995,6 +2724,8 @@ catch (ApiException<DescribePullRequestEventsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DescribePullRequestEventsError](src/AmazonCodecommit/Errors/DescribePullRequestEventsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribePullRequestEventsError&gt;&gt; DescribePullRequestEventsAsResult(DescribePullRequestEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2045,6 +2776,30 @@ catch (ApiException<EvaluatePullRequestApprovalRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.EvaluatePullRequestApprovalRulesAsResult(
+    new EvaluatePullRequestApprovalRulesRequest
+    {
+        XAmzTarget = XAmzTargetAwsCodeCommitOperationsApi.CodeCommit20150413EvaluatePullRequestApprovalRules,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2063,6 +2818,8 @@ catch (ApiException<EvaluatePullRequestApprovalRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[EvaluatePullRequestApprovalRulesError](src/AmazonCodecommit/Errors/EvaluatePullRequestApprovalRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, EvaluatePullRequestApprovalRulesError&gt;&gt; EvaluatePullRequestApprovalRulesAsResult(EvaluatePullRequestApprovalRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2110,6 +2867,29 @@ catch (ApiException<GetBlobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetBlobAsResult(new GetBlobRequest
+{
+    XAmzTarget = XAmzTargetGetBlob.CodeCommit20150413GetBlob,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2128,6 +2908,8 @@ catch (ApiException<GetBlobError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetBlobError](src/AmazonCodecommit/Errors/GetBlobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetBlobError&gt;&gt; GetBlobAsResult(GetBlobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2178,6 +2960,29 @@ catch (ApiException<GetBlobDifferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetBlobDifferencesAsResult(new GetBlobDifferencesRequest
+{
+    XAmzTarget = XAmzTargetGetBlobDifferences.CodeCommit20150413GetBlobDifferences,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2196,6 +3001,8 @@ catch (ApiException<GetBlobDifferencesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetBlobDifferencesError](src/AmazonCodecommit/Errors/GetBlobDifferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetBlobDifferencesError&gt;&gt; GetBlobDifferencesAsResult(GetBlobDifferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2246,6 +3053,29 @@ catch (ApiException<GetCommentReactionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCommentReactionsAsResult(new GetCommentReactionsRequest
+{
+    XAmzTarget = XAmzTargetGetCommentReactions.CodeCommit20150413GetCommentReactions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2264,6 +3094,8 @@ catch (ApiException<GetCommentReactionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetCommentReactionsError](src/AmazonCodecommit/Errors/GetCommentReactionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCommentReactionsError&gt;&gt; GetCommentReactionsAsResult(GetCommentReactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2314,6 +3146,29 @@ catch (ApiException<GetDifferencesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetDifferencesAsResult(new GetDifferencesRequest
+{
+    XAmzTarget = XAmzTargetGetDifferences.CodeCommit20150413GetDifferences,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2332,6 +3187,8 @@ catch (ApiException<GetDifferencesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetDifferencesError](src/AmazonCodecommit/Errors/GetDifferencesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDifferencesError&gt;&gt; GetDifferencesAsResult(GetDifferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2382,6 +3239,29 @@ catch (ApiException<GetFolderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetFolderAsResult(new GetFolderRequest
+{
+    XAmzTarget = XAmzTargetGetFolder.CodeCommit20150413GetFolder,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2400,6 +3280,8 @@ catch (ApiException<GetFolderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetFolderError](src/AmazonCodecommit/Errors/GetFolderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetFolderError&gt;&gt; GetFolderAsResult(GetFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2450,6 +3332,29 @@ catch (ApiException<GetMergeCommitError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetMergeCommitAsResult(new GetMergeCommitRequest
+{
+    XAmzTarget = XAmzTargetGetMergeCommit.CodeCommit20150413GetMergeCommit,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2468,6 +3373,8 @@ catch (ApiException<GetMergeCommitError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetMergeCommitError](src/AmazonCodecommit/Errors/GetMergeCommitError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMergeCommitError&gt;&gt; GetMergeCommitAsResult(GetMergeCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2518,6 +3425,29 @@ catch (ApiException<GetMergeOptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetMergeOptionsAsResult(new GetMergeOptionsRequest
+{
+    XAmzTarget = XAmzTargetGetMergeOptions.CodeCommit20150413GetMergeOptions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2536,6 +3466,8 @@ catch (ApiException<GetMergeOptionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetMergeOptionsError](src/AmazonCodecommit/Errors/GetMergeOptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetMergeOptionsError&gt;&gt; GetMergeOptionsAsResult(GetMergeOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2586,6 +3518,29 @@ catch (ApiException<GetPullRequestApprovalStatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPullRequestApprovalStatesAsResult(new GetPullRequestApprovalStatesRequest
+{
+    XAmzTarget = XAmzTargetGetPullRequestApprovalStates.CodeCommit20150413GetPullRequestApprovalStates,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2604,6 +3559,8 @@ catch (ApiException<GetPullRequestApprovalStatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetPullRequestApprovalStatesError](src/AmazonCodecommit/Errors/GetPullRequestApprovalStatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPullRequestApprovalStatesError&gt;&gt; GetPullRequestApprovalStatesAsResult(GetPullRequestApprovalStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2654,6 +3611,29 @@ catch (ApiException<GetPullRequestOverrideStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetPullRequestOverrideStateAsResult(new GetPullRequestOverrideStateRequest
+{
+    XAmzTarget = XAmzTargetGetPullRequestOverrideState.CodeCommit20150413GetPullRequestOverrideState,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2672,6 +3652,8 @@ catch (ApiException<GetPullRequestOverrideStateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetPullRequestOverrideStateError](src/AmazonCodecommit/Errors/GetPullRequestOverrideStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPullRequestOverrideStateError&gt;&gt; GetPullRequestOverrideStateAsResult(GetPullRequestOverrideStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2723,6 +3705,30 @@ catch (ApiException<ListAssociatedApprovalRuleTemplatesForRepositoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListAssociatedApprovalRuleTemplatesForRepositoryAsResult(
+    new ListAssociatedApprovalRuleTemplatesForRepositoryRequest
+    {
+        XAmzTarget = XAmzTargetListAssociatedApprovalRuleTemplatesForRepository.CodeCommit20150413ListAssociatedApprovalRuleTemplatesForRepository,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2741,6 +3747,8 @@ catch (ApiException<ListAssociatedApprovalRuleTemplatesForRepositoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListAssociatedApprovalRuleTemplatesForRepositoryError](src/AmazonCodecommit/Errors/ListAssociatedApprovalRuleTemplatesForRepositoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListAssociatedApprovalRuleTemplatesForRepositoryError&gt;&gt; ListAssociatedApprovalRuleTemplatesForRepositoryAsResult(ListAssociatedApprovalRuleTemplatesForRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2791,6 +3799,29 @@ catch (ApiException<ListBranchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListBranchesAsResult(new ListBranchesRequest
+{
+    XAmzTarget = XAmzTargetListBranches.CodeCommit20150413ListBranches,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2809,6 +3840,8 @@ catch (ApiException<ListBranchesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListBranchesError](src/AmazonCodecommit/Errors/ListBranchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListBranchesError&gt;&gt; ListBranchesAsResult(ListBranchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2859,6 +3892,29 @@ catch (ApiException<ListFileCommitHistoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListFileCommitHistoryAsResult(new ListFileCommitHistoryOperationRequest
+{
+    XAmzTarget = XAmzTargetListFileCommitHistory.CodeCommit20150413ListFileCommitHistory,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2877,6 +3933,8 @@ catch (ApiException<ListFileCommitHistoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListFileCommitHistoryError](src/AmazonCodecommit/Errors/ListFileCommitHistoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListFileCommitHistoryError&gt;&gt; ListFileCommitHistoryAsResult(ListFileCommitHistoryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2927,6 +3985,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.CodeCommit20150413ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2945,6 +4026,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonCodecommit/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2995,6 +4078,29 @@ catch (ApiException<MergeBranchesByFastForwardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MergeBranchesByFastForwardAsResult(new MergeBranchesByFastForwardRequest
+{
+    XAmzTarget = XAmzTargetMergeBranchesByFastForward.CodeCommit20150413MergeBranchesByFastForward,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3013,6 +4119,8 @@ catch (ApiException<MergeBranchesByFastForwardError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[MergeBranchesByFastForwardError](src/AmazonCodecommit/Errors/MergeBranchesByFastForwardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MergeBranchesByFastForwardError&gt;&gt; MergeBranchesByFastForwardAsResult(MergeBranchesByFastForwardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3063,6 +4171,29 @@ catch (ApiException<MergeBranchesBySquashError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MergeBranchesBySquashAsResult(new MergeBranchesBySquashRequest
+{
+    XAmzTarget = XAmzTargetMergeBranchesBySquash.CodeCommit20150413MergeBranchesBySquash,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3081,6 +4212,8 @@ catch (ApiException<MergeBranchesBySquashError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[MergeBranchesBySquashError](src/AmazonCodecommit/Errors/MergeBranchesBySquashError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MergeBranchesBySquashError&gt;&gt; MergeBranchesBySquashAsResult(MergeBranchesBySquashRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3131,6 +4264,29 @@ catch (ApiException<MergeBranchesByThreeWayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MergeBranchesByThreeWayAsResult(new MergeBranchesByThreeWayRequest
+{
+    XAmzTarget = XAmzTargetMergeBranchesByThreeWay.CodeCommit20150413MergeBranchesByThreeWay,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3149,6 +4305,8 @@ catch (ApiException<MergeBranchesByThreeWayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[MergeBranchesByThreeWayError](src/AmazonCodecommit/Errors/MergeBranchesByThreeWayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MergeBranchesByThreeWayError&gt;&gt; MergeBranchesByThreeWayAsResult(MergeBranchesByThreeWayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3199,6 +4357,29 @@ catch (ApiException<MergePullRequestByFastForwardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MergePullRequestByFastForwardAsResult(new MergePullRequestByFastForwardRequest
+{
+    XAmzTarget = XAmzTargetMergePullRequestByFastForward.CodeCommit20150413MergePullRequestByFastForward,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3217,6 +4398,8 @@ catch (ApiException<MergePullRequestByFastForwardError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[MergePullRequestByFastForwardError](src/AmazonCodecommit/Errors/MergePullRequestByFastForwardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MergePullRequestByFastForwardError&gt;&gt; MergePullRequestByFastForwardAsResult(MergePullRequestByFastForwardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3267,6 +4450,29 @@ catch (ApiException<MergePullRequestBySquashError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MergePullRequestBySquashAsResult(new MergePullRequestBySquashRequest
+{
+    XAmzTarget = XAmzTargetMergePullRequestBySquash.CodeCommit20150413MergePullRequestBySquash,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3285,6 +4491,8 @@ catch (ApiException<MergePullRequestBySquashError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[MergePullRequestBySquashError](src/AmazonCodecommit/Errors/MergePullRequestBySquashError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MergePullRequestBySquashError&gt;&gt; MergePullRequestBySquashAsResult(MergePullRequestBySquashRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3335,6 +4543,29 @@ catch (ApiException<MergePullRequestByThreeWayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MergePullRequestByThreeWayAsResult(new MergePullRequestByThreeWayRequest
+{
+    XAmzTarget = XAmzTargetMergePullRequestByThreeWay.CodeCommit20150413MergePullRequestByThreeWay,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3353,6 +4584,8 @@ catch (ApiException<MergePullRequestByThreeWayError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[MergePullRequestByThreeWayError](src/AmazonCodecommit/Errors/MergePullRequestByThreeWayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MergePullRequestByThreeWayError&gt;&gt; MergePullRequestByThreeWayAsResult(MergePullRequestByThreeWayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3403,6 +4636,30 @@ catch (ApiException<OverridePullRequestApprovalRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.OverridePullRequestApprovalRulesAsResult(
+    new OverridePullRequestApprovalRulesRequest
+    {
+        XAmzTarget = XAmzTargetOverridePullRequestApprovalRules.CodeCommit20150413OverridePullRequestApprovalRules,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3421,6 +4678,8 @@ catch (ApiException<OverridePullRequestApprovalRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[OverridePullRequestApprovalRulesError](src/AmazonCodecommit/Errors/OverridePullRequestApprovalRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, OverridePullRequestApprovalRulesError&gt;&gt; OverridePullRequestApprovalRulesAsResult(OverridePullRequestApprovalRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3471,6 +4730,29 @@ catch (ApiException<PostCommentForComparedCommitError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PostCommentForComparedCommitAsResult(new PostCommentForComparedCommitRequest
+{
+    XAmzTarget = XAmzTargetPostCommentForComparedCommit.CodeCommit20150413PostCommentForComparedCommit,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3489,6 +4771,8 @@ catch (ApiException<PostCommentForComparedCommitError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[PostCommentForComparedCommitError](src/AmazonCodecommit/Errors/PostCommentForComparedCommitError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PostCommentForComparedCommitError&gt;&gt; PostCommentForComparedCommitAsResult(PostCommentForComparedCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3539,6 +4823,29 @@ catch (ApiException<PostCommentForPullRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PostCommentForPullRequestAsResult(new PostCommentForPullRequest
+{
+    XAmzTarget = XAmzTargetPostCommentForPullRequest.CodeCommit20150413PostCommentForPullRequest,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3557,6 +4864,8 @@ catch (ApiException<PostCommentForPullRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[PostCommentForPullRequestError](src/AmazonCodecommit/Errors/PostCommentForPullRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PostCommentForPullRequestError&gt;&gt; PostCommentForPullRequestAsResult(PostCommentForPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3607,6 +4916,29 @@ catch (ApiException<PostCommentReplyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PostCommentReplyAsResult(new PostCommentReplyRequest
+{
+    XAmzTarget = XAmzTargetPostCommentReply.CodeCommit20150413PostCommentReply,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3625,6 +4957,8 @@ catch (ApiException<PostCommentReplyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[PostCommentReplyError](src/AmazonCodecommit/Errors/PostCommentReplyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PostCommentReplyError&gt;&gt; PostCommentReplyAsResult(PostCommentReplyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3675,6 +5009,29 @@ catch (ApiException<PutCommentReactionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutCommentReactionAsResult(new PutCommentReactionRequest
+{
+    XAmzTarget = XAmzTargetPutCommentReaction.CodeCommit20150413PutCommentReaction,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3693,6 +5050,8 @@ catch (ApiException<PutCommentReactionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[PutCommentReactionError](src/AmazonCodecommit/Errors/PutCommentReactionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutCommentReactionError&gt;&gt; PutCommentReactionAsResult(PutCommentReactionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3743,6 +5102,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAsResult(new TagResourceRequest
+{
+    XAmzTarget = XAmzTargetTagResource.CodeCommit20150413TagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3761,6 +5143,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonCodecommit/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3811,6 +5195,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAsResult(new UntagResourceRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.CodeCommit20150413UntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3829,6 +5236,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonCodecommit/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3879,6 +5288,30 @@ catch (ApiException<UpdateApprovalRuleTemplateContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateApprovalRuleTemplateContentAsResult(
+    new UpdateApprovalRuleTemplateContentRequest
+    {
+        XAmzTarget = XAmzTargetUpdateApprovalRuleTemplateContent.CodeCommit20150413UpdateApprovalRuleTemplateContent,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3897,6 +5330,8 @@ catch (ApiException<UpdateApprovalRuleTemplateContentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateApprovalRuleTemplateContentError](src/AmazonCodecommit/Errors/UpdateApprovalRuleTemplateContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateApprovalRuleTemplateContentError&gt;&gt; UpdateApprovalRuleTemplateContentAsResult(UpdateApprovalRuleTemplateContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3947,6 +5382,30 @@ catch (ApiException<UpdateApprovalRuleTemplateDescriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateApprovalRuleTemplateDescriptionAsResult(
+    new UpdateApprovalRuleTemplateDescriptionRequest
+    {
+        XAmzTarget = XAmzTargetUpdateApprovalRuleTemplateDescription.CodeCommit20150413UpdateApprovalRuleTemplateDescription,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3965,6 +5424,8 @@ catch (ApiException<UpdateApprovalRuleTemplateDescriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateApprovalRuleTemplateDescriptionError](src/AmazonCodecommit/Errors/UpdateApprovalRuleTemplateDescriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateApprovalRuleTemplateDescriptionError&gt;&gt; UpdateApprovalRuleTemplateDescriptionAsResult(UpdateApprovalRuleTemplateDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4015,6 +5476,29 @@ catch (ApiException<UpdateApprovalRuleTemplateNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateApprovalRuleTemplateNameAsResult(new UpdateApprovalRuleTemplateNameRequest
+{
+    XAmzTarget = XAmzTargetUpdateApprovalRuleTemplateName.CodeCommit20150413UpdateApprovalRuleTemplateName,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4033,6 +5517,8 @@ catch (ApiException<UpdateApprovalRuleTemplateNameError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateApprovalRuleTemplateNameError](src/AmazonCodecommit/Errors/UpdateApprovalRuleTemplateNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateApprovalRuleTemplateNameError&gt;&gt; UpdateApprovalRuleTemplateNameAsResult(UpdateApprovalRuleTemplateNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4083,6 +5569,29 @@ catch (ApiException<UpdateDefaultBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateDefaultBranchAsResult(new UpdateDefaultBranchRequest
+{
+    XAmzTarget = XAmzTargetUpdateDefaultBranch.CodeCommit20150413UpdateDefaultBranch,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4101,6 +5610,8 @@ catch (ApiException<UpdateDefaultBranchError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateDefaultBranchError](src/AmazonCodecommit/Errors/UpdateDefaultBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDefaultBranchError&gt;&gt; UpdateDefaultBranchAsResult(UpdateDefaultBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4151,6 +5662,30 @@ catch (ApiException<UpdatePullRequestApprovalRuleContentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdatePullRequestApprovalRuleContentAsResult(
+    new UpdatePullRequestApprovalRuleContentRequest
+    {
+        XAmzTarget = XAmzTargetUpdatePullRequestApprovalRuleContent.CodeCommit20150413UpdatePullRequestApprovalRuleContent,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4169,6 +5704,8 @@ catch (ApiException<UpdatePullRequestApprovalRuleContentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdatePullRequestApprovalRuleContentError](src/AmazonCodecommit/Errors/UpdatePullRequestApprovalRuleContentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePullRequestApprovalRuleContentError&gt;&gt; UpdatePullRequestApprovalRuleContentAsResult(UpdatePullRequestApprovalRuleContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4219,6 +5756,29 @@ catch (ApiException<UpdatePullRequestApprovalStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdatePullRequestApprovalStateAsResult(new UpdatePullRequestApprovalStateRequest
+{
+    XAmzTarget = XAmzTargetUpdatePullRequestApprovalState.CodeCommit20150413UpdatePullRequestApprovalState,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4237,6 +5797,8 @@ catch (ApiException<UpdatePullRequestApprovalStateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdatePullRequestApprovalStateError](src/AmazonCodecommit/Errors/UpdatePullRequestApprovalStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePullRequestApprovalStateError&gt;&gt; UpdatePullRequestApprovalStateAsResult(UpdatePullRequestApprovalStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4287,6 +5849,29 @@ catch (ApiException<UpdatePullRequestDescriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdatePullRequestDescriptionAsResult(new UpdatePullRequestDescriptionRequest
+{
+    XAmzTarget = XAmzTargetUpdatePullRequestDescription.CodeCommit20150413UpdatePullRequestDescription,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4305,6 +5890,8 @@ catch (ApiException<UpdatePullRequestDescriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdatePullRequestDescriptionError](src/AmazonCodecommit/Errors/UpdatePullRequestDescriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePullRequestDescriptionError&gt;&gt; UpdatePullRequestDescriptionAsResult(UpdatePullRequestDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4355,6 +5942,29 @@ catch (ApiException<UpdatePullRequestStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdatePullRequestStatusAsResult(new UpdatePullRequestStatusRequest
+{
+    XAmzTarget = XAmzTargetUpdatePullRequestStatus.CodeCommit20150413UpdatePullRequestStatus,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4373,6 +5983,8 @@ catch (ApiException<UpdatePullRequestStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdatePullRequestStatusError](src/AmazonCodecommit/Errors/UpdatePullRequestStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePullRequestStatusError&gt;&gt; UpdatePullRequestStatusAsResult(UpdatePullRequestStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4423,6 +6035,29 @@ catch (ApiException<UpdatePullRequestTitleError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdatePullRequestTitleAsResult(new UpdatePullRequestTitleRequest
+{
+    XAmzTarget = XAmzTargetUpdatePullRequestTitle.CodeCommit20150413UpdatePullRequestTitle,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4441,6 +6076,8 @@ catch (ApiException<UpdatePullRequestTitleError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdatePullRequestTitleError](src/AmazonCodecommit/Errors/UpdatePullRequestTitleError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePullRequestTitleError&gt;&gt; UpdatePullRequestTitleAsResult(UpdatePullRequestTitleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4491,6 +6128,29 @@ catch (ApiException<UpdateRepositoryDescriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRepositoryDescriptionAsResult(new UpdateRepositoryDescriptionRequest
+{
+    XAmzTarget = XAmzTargetUpdateRepositoryDescription.CodeCommit20150413UpdateRepositoryDescription,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4509,6 +6169,8 @@ catch (ApiException<UpdateRepositoryDescriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateRepositoryDescriptionError](src/AmazonCodecommit/Errors/UpdateRepositoryDescriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateRepositoryDescriptionError&gt;&gt; UpdateRepositoryDescriptionAsResult(UpdateRepositoryDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4559,6 +6221,29 @@ catch (ApiException<UpdateRepositoryEncryptionKeyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRepositoryEncryptionKeyAsResult(new UpdateRepositoryEncryptionKeyRequest
+{
+    XAmzTarget = XAmzTargetUpdateRepositoryEncryptionKey.CodeCommit20150413UpdateRepositoryEncryptionKey,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4577,6 +6262,8 @@ catch (ApiException<UpdateRepositoryEncryptionKeyError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateRepositoryEncryptionKeyError](src/AmazonCodecommit/Errors/UpdateRepositoryEncryptionKeyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateRepositoryEncryptionKeyError&gt;&gt; UpdateRepositoryEncryptionKeyAsResult(UpdateRepositoryEncryptionKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4627,6 +6314,29 @@ catch (ApiException<UpdateRepositoryNameError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateRepositoryNameAsResult(new UpdateRepositoryNameRequest
+{
+    XAmzTarget = XAmzTargetUpdateRepositoryName.CodeCommit20150413UpdateRepositoryName,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4645,6 +6355,8 @@ catch (ApiException<UpdateRepositoryNameError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[UpdateRepositoryNameError](src/AmazonCodecommit/Errors/UpdateRepositoryNameError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateRepositoryNameError&gt;&gt; UpdateRepositoryNameAsResult(UpdateRepositoryNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4699,6 +6411,29 @@ catch (ApiException<CreatePullRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PullRequestApi.CreatePullRequestAsResult(new CreatePullRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitPullRequestApi.CodeCommit20150413CreatePullRequest,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4717,6 +6452,8 @@ catch (ApiException<CreatePullRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreatePullRequestError](src/AmazonCodecommit/Errors/CreatePullRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePullRequestError&gt;&gt; CreatePullRequestAsResult(CreatePullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4767,6 +6504,29 @@ catch (ApiException<GetPullRequestError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PullRequestApi.GetPullRequestAsResult(new GetPullRequest
+{
+    XAmzTarget = XAmzTargetGetPullRequest.CodeCommit20150413GetPullRequest,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4785,6 +6545,8 @@ catch (ApiException<GetPullRequestError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetPullRequestError](src/AmazonCodecommit/Errors/GetPullRequestError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPullRequestError&gt;&gt; GetPullRequestAsResult(GetPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4835,6 +6597,29 @@ catch (ApiException<ListPullRequestsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PullRequestApi.ListPullRequestsAsResult(new ListPullRequestsRequest
+{
+    XAmzTarget = XAmzTargetListPullRequests.CodeCommit20150413ListPullRequests,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4853,6 +6638,8 @@ catch (ApiException<ListPullRequestsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListPullRequestsError](src/AmazonCodecommit/Errors/ListPullRequestsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPullRequestsError&gt;&gt; ListPullRequestsAsResult(ListPullRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4907,6 +6694,29 @@ catch (ApiException<BatchGetRepositoriesApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repository.BatchGetRepositoriesAsResult(new BatchGetRepositoriesRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitRepositoryApi.CodeCommit20150413BatchGetRepositories,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4925,6 +6735,8 @@ catch (ApiException<BatchGetRepositoriesApiError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[BatchGetRepositoriesApiError](src/AmazonCodecommit/Errors/BatchGetRepositoriesApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetRepositoriesApiError&gt;&gt; BatchGetRepositoriesAsResult(BatchGetRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4975,6 +6787,29 @@ catch (ApiException<CreateRepositoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repository.CreateRepositoryAsResult(new CreateRepositoryRequest
+{
+    XAmzTarget = XAmzTargetCreateRepository.CodeCommit20150413CreateRepository,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4993,6 +6828,8 @@ catch (ApiException<CreateRepositoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[CreateRepositoryError](src/AmazonCodecommit/Errors/CreateRepositoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateRepositoryError&gt;&gt; CreateRepositoryAsResult(CreateRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5043,6 +6880,29 @@ catch (ApiException<DeleteRepositoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repository.DeleteRepositoryAsResult(new DeleteRepositoryRequest
+{
+    XAmzTarget = XAmzTargetDeleteRepository.CodeCommit20150413DeleteRepository,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5061,6 +6921,8 @@ catch (ApiException<DeleteRepositoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[DeleteRepositoryError](src/AmazonCodecommit/Errors/DeleteRepositoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteRepositoryError&gt;&gt; DeleteRepositoryAsResult(DeleteRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5111,6 +6973,29 @@ catch (ApiException<GetRepositoryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repository.GetRepositoryAsResult(new GetRepositoryRequest
+{
+    XAmzTarget = XAmzTargetGetRepository.CodeCommit20150413GetRepository,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5129,6 +7014,8 @@ catch (ApiException<GetRepositoryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetRepositoryError](src/AmazonCodecommit/Errors/GetRepositoryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetRepositoryError&gt;&gt; GetRepositoryAsResult(GetRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5179,6 +7066,29 @@ catch (ApiException<ListRepositoriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repository.ListRepositoriesAsResult(new ListRepositoriesRequest
+{
+    XAmzTarget = XAmzTargetListRepositories.CodeCommit20150413ListRepositories,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5197,6 +7107,8 @@ catch (ApiException<ListRepositoriesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListRepositoriesError](src/AmazonCodecommit/Errors/ListRepositoriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListRepositoriesError&gt;&gt; ListRepositoriesAsResult(ListRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5247,6 +7159,30 @@ catch (ApiException<ListRepositoriesForApprovalRuleTemplateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Repository.ListRepositoriesForApprovalRuleTemplateAsResult(
+    new ListRepositoriesForApprovalRuleTemplateRequest
+    {
+        XAmzTarget = XAmzTargetListRepositoriesForApprovalRuleTemplate.CodeCommit20150413ListRepositoriesForApprovalRuleTemplate,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5265,6 +7201,8 @@ catch (ApiException<ListRepositoriesForApprovalRuleTemplateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[ListRepositoriesForApprovalRuleTemplateError](src/AmazonCodecommit/Errors/ListRepositoriesForApprovalRuleTemplateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListRepositoriesForApprovalRuleTemplateError&gt;&gt; ListRepositoriesForApprovalRuleTemplateAsResult(ListRepositoriesForApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5319,6 +7257,29 @@ catch (ApiException<GetRepositoryTriggersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RepositoryTriggerApi.GetRepositoryTriggersAsResult(new GetRepositoryTriggersRequest
+{
+    XAmzTarget = XAmzTargetAwsCodeCommitRepositoryTriggerApi.CodeCommit20150413GetRepositoryTriggers,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5337,6 +7298,8 @@ catch (ApiException<GetRepositoryTriggersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[GetRepositoryTriggersError](src/AmazonCodecommit/Errors/GetRepositoryTriggersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetRepositoryTriggersError&gt;&gt; GetRepositoryTriggersAsResult(GetRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5387,6 +7350,29 @@ catch (ApiException<PutRepositoryTriggersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RepositoryTriggerApi.PutRepositoryTriggersAsResult(new PutRepositoryTriggersRequest
+{
+    XAmzTarget = XAmzTargetPutRepositoryTriggers.CodeCommit20150413PutRepositoryTriggers,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5405,6 +7391,8 @@ catch (ApiException<PutRepositoryTriggersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[PutRepositoryTriggersError](src/AmazonCodecommit/Errors/PutRepositoryTriggersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutRepositoryTriggersError&gt;&gt; PutRepositoryTriggersAsResult(PutRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5455,6 +7443,29 @@ catch (ApiException<TestRepositoryTriggersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RepositoryTriggerApi.TestRepositoryTriggersAsResult(new TestRepositoryTriggersRequest
+{
+    XAmzTarget = XAmzTargetTestRepositoryTriggers.CodeCommit20150413TestRepositoryTriggers,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5473,6 +7484,8 @@ catch (ApiException<TestRepositoryTriggersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonCodecommit/Core/Exceptions/ApiException.cs)&lt;[TestRepositoryTriggersError](src/AmazonCodecommit/Errors/TestRepositoryTriggersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TestRepositoryTriggersError&gt;&gt; TestRepositoryTriggersAsResult(TestRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

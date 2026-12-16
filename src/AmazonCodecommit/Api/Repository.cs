@@ -53,6 +53,32 @@ public sealed class Repository
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Repositories
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="BatchGetRepositoriesApiError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about one or more repositories. The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, BatchGetRepositoriesApiError>> BatchGetRepositoriesAsResult(BatchGetRepositoriesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/#BatchGetRepositories"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            BatchGetRepositoriesApiError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create Repository
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -67,6 +93,32 @@ public sealed class Repository
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/#CreateRepository"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            CreateRepositoryError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create Repository
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="CreateRepositoryError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new, empty repository.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, CreateRepositoryError>> CreateRepositoryAsResult(CreateRepositoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/#CreateRepository"),
             [],
             [],
@@ -107,6 +159,32 @@ public sealed class Repository
             cancellationToken);
 
     /// <summary>
+    /// Delete Repository
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="DeleteRepositoryError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a repository. If a specified repository was already deleted, a null repository ID is returned. Deleting a repository also deletes all associated objects and metadata. After a repository is deleted, all future push calls to the deleted repository fail.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, DeleteRepositoryError>> DeleteRepositoryAsResult(DeleteRepositoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/#DeleteRepository"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            DeleteRepositoryError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Repository
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -121,6 +199,32 @@ public sealed class Repository
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/#GetRepository"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            GetRepositoryError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Repository
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="GetRepositoryError"/> instance.</returns>
+    /// <remarks>
+    /// Returns information about a repository. The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, GetRepositoryError>> GetRepositoryAsResult(GetRepositoryRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/#GetRepository"),
             [],
             [],
@@ -161,6 +265,32 @@ public sealed class Repository
             cancellationToken);
 
     /// <summary>
+    /// List Repositories
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ListRepositoriesError"/> instance.</returns>
+    /// <remarks>
+    /// Gets information about one or more repositories.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ListRepositoriesError>> ListRepositoriesAsResult(ListRepositoriesRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/#ListRepositories"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ListRepositoriesError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Repositories For Approval Rule Template
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -175,6 +305,32 @@ public sealed class Repository
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/#ListRepositoriesForApprovalRuleTemplate"),
+            [],
+            [],
+            [new HeaderParam("X-Amz-Target", request.XAmzTarget), new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            EmptyBody.Instance,
+            VoidResponse.Instance,
+            ListRepositoriesForApprovalRuleTemplateError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Repositories For Approval Rule Template
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="VoidResponse"/> of <see cref="ListRepositoriesForApprovalRuleTemplateError"/> instance.</returns>
+    /// <remarks>
+    /// Lists all repositories associated with the specified approval rule template.
+    /// </remarks>
+    public Task<ApiResult<VoidResponse, ListRepositoriesForApprovalRuleTemplateError>> ListRepositoriesForApprovalRuleTemplateAsResult(ListRepositoriesForApprovalRuleTemplateRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/#ListRepositoriesForApprovalRuleTemplate"),
             [],
             [],

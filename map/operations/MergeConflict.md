@@ -12,6 +12,7 @@ Accessor: `client.MergeConflict` · Source: `src/AmazonCodecommit/Api/MergeConfl
 - **Signature**: `BatchDescribeMergeConflicts(BatchDescribeMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchDescribeMergeConflictsApiError>> BatchDescribeMergeConflictsAsResult(BatchDescribeMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDescribeMergeConflictsApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.MergeConflict` · Source: `src/AmazonCodecommit/Api/MergeConfl
 - **Signature**: `DescribeMergeConflicts(DescribeMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMergeConflictsError>> DescribeMergeConflictsAsResult(DescribeMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMergeConflictsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.MergeConflict` · Source: `src/AmazonCodecommit/Api/MergeConfl
 - **Signature**: `GetMergeConflicts(GetMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetMergeConflictsError>> GetMergeConflictsAsResult(GetMergeConflictsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMergeConflictsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

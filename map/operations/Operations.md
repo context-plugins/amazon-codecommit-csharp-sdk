@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `CreatePullRequestApprovalRule(CreatePullRequestApprovalRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreatePullRequestApprovalRuleError>> CreatePullRequestApprovalRuleAsResult(CreatePullRequestApprovalRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePullRequestApprovalRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `CreateUnreferencedMergeCommit(CreateUnreferencedMergeCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateUnreferencedMergeCommitError>> CreateUnreferencedMergeCommitAsResult(CreateUnreferencedMergeCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateUnreferencedMergeCommitError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `DeleteCommentContent(DeleteCommentContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCommentContentError>> DeleteCommentContentAsResult(DeleteCommentContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCommentContentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `DeletePullRequestApprovalRule(DeletePullRequestApprovalRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeletePullRequestApprovalRuleError>> DeletePullRequestApprovalRuleAsResult(DeletePullRequestApprovalRuleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePullRequestApprovalRuleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `DescribePullRequestEvents(DescribePullRequestEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribePullRequestEventsError>> DescribePullRequestEventsAsResult(DescribePullRequestEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePullRequestEventsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `EvaluatePullRequestApprovalRules(EvaluatePullRequestApprovalRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, EvaluatePullRequestApprovalRulesError>> EvaluatePullRequestApprovalRulesAsResult(EvaluatePullRequestApprovalRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<EvaluatePullRequestApprovalRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetBlob(GetBlobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetBlobError>> GetBlobAsResult(GetBlobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBlobError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetBlobDifferences(GetBlobDifferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetBlobDifferencesError>> GetBlobDifferencesAsResult(GetBlobDifferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBlobDifferencesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -132,6 +140,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetCommentReactions(GetCommentReactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetCommentReactionsError>> GetCommentReactionsAsResult(GetCommentReactionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetCommentReactionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +156,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetDifferences(GetDifferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetDifferencesError>> GetDifferencesAsResult(GetDifferencesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDifferencesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +172,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetFolder(GetFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetFolderError>> GetFolderAsResult(GetFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetFolderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +188,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetMergeCommit(GetMergeCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetMergeCommitError>> GetMergeCommitAsResult(GetMergeCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMergeCommitError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +204,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetMergeOptions(GetMergeOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetMergeOptionsError>> GetMergeOptionsAsResult(GetMergeOptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetMergeOptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -207,6 +220,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetPullRequestApprovalStates(GetPullRequestApprovalStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPullRequestApprovalStatesError>> GetPullRequestApprovalStatesAsResult(GetPullRequestApprovalStatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPullRequestApprovalStatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -222,6 +236,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `GetPullRequestOverrideState(GetPullRequestOverrideStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPullRequestOverrideStateError>> GetPullRequestOverrideStateAsResult(GetPullRequestOverrideStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPullRequestOverrideStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +252,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `ListAssociatedApprovalRuleTemplatesForRepository(ListAssociatedApprovalRuleTemplatesForRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListAssociatedApprovalRuleTemplatesForRepositoryError>> ListAssociatedApprovalRuleTemplatesForRepositoryAsResult(ListAssociatedApprovalRuleTemplatesForRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssociatedApprovalRuleTemplatesForRepositoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -252,6 +268,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `ListBranches(ListBranchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListBranchesError>> ListBranchesAsResult(ListBranchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBranchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -267,6 +284,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `ListFileCommitHistory(ListFileCommitHistoryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListFileCommitHistoryError>> ListFileCommitHistoryAsResult(ListFileCommitHistoryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListFileCommitHistoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -282,6 +300,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `ListTagsForResource(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -297,6 +316,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `MergeBranchesByFastForward(MergeBranchesByFastForwardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MergeBranchesByFastForwardError>> MergeBranchesByFastForwardAsResult(MergeBranchesByFastForwardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergeBranchesByFastForwardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -312,6 +332,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `MergeBranchesBySquash(MergeBranchesBySquashRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MergeBranchesBySquashError>> MergeBranchesBySquashAsResult(MergeBranchesBySquashRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergeBranchesBySquashError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -327,6 +348,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `MergeBranchesByThreeWay(MergeBranchesByThreeWayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MergeBranchesByThreeWayError>> MergeBranchesByThreeWayAsResult(MergeBranchesByThreeWayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergeBranchesByThreeWayError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -342,6 +364,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `MergePullRequestByFastForward(MergePullRequestByFastForwardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MergePullRequestByFastForwardError>> MergePullRequestByFastForwardAsResult(MergePullRequestByFastForwardRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergePullRequestByFastForwardError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -357,6 +380,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `MergePullRequestBySquash(MergePullRequestBySquashRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MergePullRequestBySquashError>> MergePullRequestBySquashAsResult(MergePullRequestBySquashRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergePullRequestBySquashError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -372,6 +396,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `MergePullRequestByThreeWay(MergePullRequestByThreeWayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MergePullRequestByThreeWayError>> MergePullRequestByThreeWayAsResult(MergePullRequestByThreeWayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MergePullRequestByThreeWayError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -387,6 +412,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `OverridePullRequestApprovalRules(OverridePullRequestApprovalRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, OverridePullRequestApprovalRulesError>> OverridePullRequestApprovalRulesAsResult(OverridePullRequestApprovalRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<OverridePullRequestApprovalRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -402,6 +428,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `PostCommentForComparedCommit(PostCommentForComparedCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PostCommentForComparedCommitError>> PostCommentForComparedCommitAsResult(PostCommentForComparedCommitRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostCommentForComparedCommitError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -417,6 +444,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `PostCommentForPullRequest(PostCommentForPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PostCommentForPullRequestError>> PostCommentForPullRequestAsResult(PostCommentForPullRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostCommentForPullRequestError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -432,6 +460,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `PostCommentReply(PostCommentReplyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PostCommentReplyError>> PostCommentReplyAsResult(PostCommentReplyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PostCommentReplyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -447,6 +476,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `PutCommentReaction(PutCommentReactionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutCommentReactionError>> PutCommentReactionAsResult(PutCommentReactionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutCommentReactionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -462,6 +492,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `TagResource(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagResourceError>> TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -477,6 +508,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UntagResource(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagResourceError>> UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -492,6 +524,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateApprovalRuleTemplateContent(UpdateApprovalRuleTemplateContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateApprovalRuleTemplateContentError>> UpdateApprovalRuleTemplateContentAsResult(UpdateApprovalRuleTemplateContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateApprovalRuleTemplateContentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -507,6 +540,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateApprovalRuleTemplateDescription(UpdateApprovalRuleTemplateDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateApprovalRuleTemplateDescriptionError>> UpdateApprovalRuleTemplateDescriptionAsResult(UpdateApprovalRuleTemplateDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateApprovalRuleTemplateDescriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -522,6 +556,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateApprovalRuleTemplateName(UpdateApprovalRuleTemplateNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateApprovalRuleTemplateNameError>> UpdateApprovalRuleTemplateNameAsResult(UpdateApprovalRuleTemplateNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateApprovalRuleTemplateNameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -537,6 +572,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateDefaultBranch(UpdateDefaultBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateDefaultBranchError>> UpdateDefaultBranchAsResult(UpdateDefaultBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDefaultBranchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -552,6 +588,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdatePullRequestApprovalRuleContent(UpdatePullRequestApprovalRuleContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePullRequestApprovalRuleContentError>> UpdatePullRequestApprovalRuleContentAsResult(UpdatePullRequestApprovalRuleContentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePullRequestApprovalRuleContentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -567,6 +604,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdatePullRequestApprovalState(UpdatePullRequestApprovalStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePullRequestApprovalStateError>> UpdatePullRequestApprovalStateAsResult(UpdatePullRequestApprovalStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePullRequestApprovalStateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -582,6 +620,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdatePullRequestDescription(UpdatePullRequestDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePullRequestDescriptionError>> UpdatePullRequestDescriptionAsResult(UpdatePullRequestDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePullRequestDescriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -597,6 +636,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdatePullRequestStatus(UpdatePullRequestStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePullRequestStatusError>> UpdatePullRequestStatusAsResult(UpdatePullRequestStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePullRequestStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -612,6 +652,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdatePullRequestTitle(UpdatePullRequestTitleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePullRequestTitleError>> UpdatePullRequestTitleAsResult(UpdatePullRequestTitleRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePullRequestTitleError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -627,6 +668,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateRepositoryDescription(UpdateRepositoryDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateRepositoryDescriptionError>> UpdateRepositoryDescriptionAsResult(UpdateRepositoryDescriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRepositoryDescriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -642,6 +684,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateRepositoryEncryptionKey(UpdateRepositoryEncryptionKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateRepositoryEncryptionKeyError>> UpdateRepositoryEncryptionKeyAsResult(UpdateRepositoryEncryptionKeyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRepositoryEncryptionKeyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -657,6 +700,7 @@ Accessor: `client.Operations` · Source: `src/AmazonCodecommit/Api/Operations.cs
 - **Signature**: `UpdateRepositoryName(UpdateRepositoryNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateRepositoryNameError>> UpdateRepositoryNameAsResult(UpdateRepositoryNameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRepositoryNameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

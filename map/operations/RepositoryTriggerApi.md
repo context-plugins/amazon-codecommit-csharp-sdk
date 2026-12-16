@@ -12,6 +12,7 @@ Accessor: `client.RepositoryTriggerApi` · Source: `src/AmazonCodecommit/Api/Rep
 - **Signature**: `GetRepositoryTriggers(GetRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetRepositoryTriggersError>> GetRepositoryTriggersAsResult(GetRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRepositoryTriggersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.RepositoryTriggerApi` · Source: `src/AmazonCodecommit/Api/Rep
 - **Signature**: `PutRepositoryTriggers(PutRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, PutRepositoryTriggersError>> PutRepositoryTriggersAsResult(PutRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PutRepositoryTriggersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.RepositoryTriggerApi` · Source: `src/AmazonCodecommit/Api/Rep
 - **Signature**: `TestRepositoryTriggers(TestRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TestRepositoryTriggersError>> TestRepositoryTriggersAsResult(TestRepositoryTriggersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TestRepositoryTriggersError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

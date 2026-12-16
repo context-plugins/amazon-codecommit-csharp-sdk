@@ -12,6 +12,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `AssociateApprovalRuleTemplateWithRepository(AssociateApprovalRuleTemplateWithRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AssociateApprovalRuleTemplateWithRepositoryError>> AssociateApprovalRuleTemplateWithRepositoryAsResult(AssociateApprovalRuleTemplateWithRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateApprovalRuleTemplateWithRepositoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `BatchAssociateApprovalRuleTemplateWithRepositories(BatchAssociateApprovalRuleTemplateWithRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchAssociateApprovalRuleTemplateWithRepositoriesApiError>> BatchAssociateApprovalRuleTemplateWithRepositoriesAsResult(BatchAssociateApprovalRuleTemplateWithRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateApprovalRuleTemplateWithRepositoriesApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `BatchDisassociateApprovalRuleTemplateFromRepositories(BatchDisassociateApprovalRuleTemplateFromRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchDisassociateApprovalRuleTemplateFromRepositoriesApiError>> BatchDisassociateApprovalRuleTemplateFromRepositoriesAsResult(BatchDisassociateApprovalRuleTemplateFromRepositoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateApprovalRuleTemplateFromRepositoriesApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `CreateApprovalRuleTemplate(CreateApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateApprovalRuleTemplateError>> CreateApprovalRuleTemplateAsResult(CreateApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateApprovalRuleTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `DeleteApprovalRuleTemplate(DeleteApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteApprovalRuleTemplateError>> DeleteApprovalRuleTemplateAsResult(DeleteApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteApprovalRuleTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `DisassociateApprovalRuleTemplateFromRepository(DisassociateApprovalRuleTemplateFromRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DisassociateApprovalRuleTemplateFromRepositoryError>> DisassociateApprovalRuleTemplateFromRepositoryAsResult(DisassociateApprovalRuleTemplateFromRepositoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateApprovalRuleTemplateFromRepositoryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `GetApprovalRuleTemplate(GetApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetApprovalRuleTemplateError>> GetApprovalRuleTemplateAsResult(GetApprovalRuleTemplateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetApprovalRuleTemplateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.ApprovalRuleTemplateApi` · Source: `src/AmazonCodecommit/Api/
 - **Signature**: `ListApprovalRuleTemplates(ListApprovalRuleTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListApprovalRuleTemplatesError>> ListApprovalRuleTemplatesAsResult(ListApprovalRuleTemplatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListApprovalRuleTemplatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
